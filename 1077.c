@@ -1,42 +1,57 @@
+/*
+ * Beecrowd 1077 - Infixa para Posfixa
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Converte expressões infixas em posfixas (shunting-yard) com pilha de
+ *            operadores. Precedência: ^ > * e / > + e -; '^' associa à direita.
+ *
+ * Estrutura de dados: pilha
+ * Complexidade: O(L) tempo, O(L) memória (L = tamanho da expressão)
+ */
 #include <stdio.h>
-#include <ctype.h>
+#include <string.h>
 
-static int prec(char c) {
-    switch (c) {
-        case '^': return 3;
-        case '*': case '/': return 2;
-        case '+': case '-': return 1;
-        default: return 0;
-    }
+int prec(char c) {
+    if (c == '^') return 3;
+    if (c == '*' || c == '/') return 2;
+    if (c == '+' || c == '-') return 1;
+    return 0;                                   /* '(' */
 }
 
-int main(void) {
+int main() {
     int n;
-    char e[1005];
+
     scanf("%d", &n);
     while (n--) {
-        scanf("%1004s", e);
-        char pilha[1005];
-        int topo = 0;
-        for (int i = 0; e[i]; i++) {
-            char c = e[i];
-            if (isalnum((unsigned char)c)) {
-                putchar(c);
-            } else if (c == '(') {
+        char expr[1005], pilha[1005], saida[1005];
+        int topo = 0, k = 0, i;
+
+        scanf("%s", expr);
+        for (i = 0; expr[i] != '\0'; i++) {
+            char c = expr[i];
+            if (c == '(') {
                 pilha[topo++] = c;
             } else if (c == ')') {
-                while (topo > 0 && pilha[topo - 1] != '(') putchar(pilha[--topo]);
-                if (topo > 0) topo--;    // descarta '('
-            } else {
+                while (topo > 0 && pilha[topo - 1] != '(') saida[k++] = pilha[--topo];
+                if (topo > 0) topo--;           /* descarta o '(' */
+            } else if (prec(c) > 0) {           /* operador */
+                /* '^' é associativo à direita, os demais à esquerda */
                 while (topo > 0 && pilha[topo - 1] != '(' &&
                        (prec(pilha[topo - 1]) > prec(c) ||
                         (prec(pilha[topo - 1]) == prec(c) && c != '^')))
-                    putchar(pilha[--topo]);
+                    saida[k++] = pilha[--topo];
                 pilha[topo++] = c;
+            } else {
+                saida[k++] = c;                 /* operando vai direto para a saída */
             }
         }
-        while (topo > 0) putchar(pilha[--topo]);
-        putchar('\n');
+        while (topo > 0) saida[k++] = pilha[--topo];
+        saida[k] = '\0';
+        printf("%s\n", saida);
     }
     return 0;
 }
