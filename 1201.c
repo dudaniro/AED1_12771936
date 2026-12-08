@@ -1,18 +1,15 @@
-/*
- * Beecrowd 1201 - Árvore Binária de Busca (com remoção)
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Trata os comandos I (insere), R (remove), P (pesquisa), INFIXA,
- *            PREFIXA e POSFIXA. Na remoção de nó com dois filhos, usa o sucessor
- *            (menor valor da subárvore direita).
- *
- * Estrutura de dados: árvore binária de busca
- * Complexidade: O(h) por operação (O(n) no pior caso), O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1201
+Data        : 08/12/2026
+Objetivo    : Executar comandos de inserção, remoção, pesquisa e percursos
+              em uma árvore binária de busca.
+Dificuldade : Implementar a remoção de nó com dois filhos sem quebrar a
+              árvore.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
