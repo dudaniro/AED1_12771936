@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1195 - Árvore Binária de Busca
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Insere os valores em uma árvore binária de busca e imprime os
- *            percursos em pré-ordem, in-ordem e pós-ordem.
- *
- * Estrutura de dados: árvore binária de busca
- * Complexidade: O(n log n) tempo médio (O(n²) no pior caso), O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1195
+Data        : 08/12/2026
+Objetivo    : Inserir valores em uma árvore binária de busca e mostrar os
+              percursos pré, in e pós-ordem.
+Dificuldade : Controlar os espaços entre os números e o formato exato da
+              saída de cada caso.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
