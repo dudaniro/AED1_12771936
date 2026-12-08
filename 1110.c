@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1110 - Jogando Cartas Fora
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Simula o descarte de cartas usando uma fila
- *            implementada com lista encadeada.
- *
- * Estrutura de dados: lista encadeada (fila)
- * Complexidade: O(n) tempo, O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1110
+Data        : 08/12/2026
+Objetivo    : Simular o descarte de cartas de um baralho e mostrar as
+              cartas descartadas e a que restou.
+Dificuldade : Implementar a fila com lista encadeada e acertar a
+              formatação da saída (caso n = 1).
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
