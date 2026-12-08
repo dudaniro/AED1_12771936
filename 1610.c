@@ -8,7 +8,7 @@ Objetivo    : Verificar se há deadlock (ciclo) em um grafo dirigido de
               dependências.
 Dificuldade : Detectar ciclo em grafo dirigido (ordenação topológica) com
               muitos vértices e arestas.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
