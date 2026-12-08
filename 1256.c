@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1256 - Tabela Hash
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Insere chaves em uma tabela hash (chave % M) com tratamento de
- *            colisões por encadeamento e imprime o conteúdo de cada posição.
- *
- * Estrutura de dados: tabela hash com encadeamento
- * Complexidade: O(M + C) tempo, O(M * C) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1256
+Data        : 08/12/2026
+Objetivo    : Inserir chaves em uma tabela hash com encadeamento e mostrar
+              o conteúdo de cada posição.
+Dificuldade : Respeitar a ordem de inserção nas colisões e o formato da
+              saída.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
