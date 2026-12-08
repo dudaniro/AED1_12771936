@@ -8,7 +8,7 @@ Objetivo    : Inserir valores em uma árvore binária de busca e mostrar os
               percursos pré, in e pós-ordem.
 Dificuldade : Controlar os espaços entre os números e o formato exato da
               saída de cada caso.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
