@@ -8,7 +8,7 @@ Objetivo    : Calcular o número mínimo de trocas de vagões adjacentes para
               ordenar o trem.
 Dificuldade : Perceber que o resultado é o número de trocas de um bubble
               sort (inversões).
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 
