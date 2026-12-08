@@ -1,71 +1,53 @@
+/*
+ * Beecrowd 1383 - Sudoku (alocação dinâmica de matriz)
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Verifica se cada linha, coluna e bloco 3x3 da matriz contém os
+ *            dígitos de 1 a 9, usando máscara de bits. A matriz é alocada
+ *            dinamicamente (vetor de ponteiros) e liberada ao final.
+ *
+ * Estrutura de dados: matriz com alocação dinâmica
+ * Complexidade: O(1) tempo e memória por instância (matriz de tamanho fixo)
+ */
 #include <stdio.h>
 #include <stdlib.h>
 
-int main(void) {
-    int n, k = 1;
-    scanf("%d", &n);                                      // lê quantas matrizes serão testadas
+int main() {
+    int n, k, i, j;
 
-    while (n--) {                                         // repete 1 vez pra cada instância
+    scanf("%d", &n);
+    for (k = 1; k <= n; k++) {
+        int ok = 1;
 
-        int **m = malloc(9 * sizeof(int *));              // aloca a matriz do sudoku (9x9)
-        for (int i = 0; i < 9; i++) {
-            m[i] = malloc(9 * sizeof(int));
-        }
+        /* aloca a matriz 9x9: vetor de ponteiros + uma linha para cada ponteiro */
+        int **m = (int **) malloc(9 * sizeof(int *));
+        for (i = 0; i < 9; i++)
+            m[i] = (int *) malloc(9 * sizeof(int));
 
-        int **linha = malloc(9 * sizeof(int *));          // aloca os vetores de controle (9x10), já zerados com calloc
-        int **coluna = malloc(9 * sizeof(int *));
-        int **bloco = malloc(9 * sizeof(int *));
-        for (int i = 0; i < 9; i++) {
-            linha[i] = calloc(10, sizeof(int));
-            coluna[i] = calloc(10, sizeof(int));
-            bloco[i] = calloc(10, sizeof(int));
-        }
+        for (i = 0; i < 9; i++)
+            for (j = 0; j < 9; j++)
+                scanf("%d", &m[i][j]);
 
-        int valido = 1;                                   // assume valido até encontrar algum problema
-
-       							                          // leitura da matriz
-        for (int i = 0; i < 9; i++) {                     // percorre as linhas
-            for (int j = 0; j < 9; j++) {                 // percorre as colunas
-                scanf("%d", &m[i][j]);                    // lê cada nº da matriz
+        for (i = 0; i < 9; i++) {
+            int lin = 0, col = 0, blo = 0;
+            for (j = 0; j < 9; j++) {
+                lin |= 1 << m[i][j];
+                col |= 1 << m[j][i];
+                blo |= 1 << m[3 * (i / 3) + j / 3][3 * (i % 3) + j % 3];
             }
+            if (lin != 0x3FE || col != 0x3FE || blo != 0x3FE)
+                ok = 0;
         }
+        printf("Instancia %d\n%s\n\n", k, ok ? "SIM" : "NAO");
 
-        for (int i = 0; i < 9; i++) {			          // validação: cada linha, coluna e bloco só pode ter cada valor de 1 a 9 uma vez
-            for (int j = 0; j < 9; j++) {
-                int v = m[i][j];                          // valor atual da posição
-                int b = (i / 3) * 3 + (j / 3);            // converte (i,j) no índice do bloco 3x3 (0 a 8)
-					
-                if (v < 1 || v > 9) {                     // se o valor estiver fora do intervalo permitido = matriz inválid
-                    valido = 0;
-                    continue;                             // pula para próxima sem marcar v (inválido)
-                }
-
-                
-                if (linha[i][v] || coluna[j][v] || bloco[b][v]) {     // se v já apareceu antes na mesma linha, coluna ou bloco = inválido
-                    valido = 0;
-                } else {
-                    linha[i][v] = 1;
-                    coluna[j][v] = 1;
-                    bloco[b][v] = 1;
-                }
-            }
-        }
-
-        printf("Instancia %d\n", k++);
-        printf("%s\n\n", valido ? "SIM" : "NAO");
-
-        for (int i = 0; i < 9; i++) {       			 // libera toda a memória alocada
-
+        /* libera a matriz */
+        for (i = 0; i < 9; i++)
             free(m[i]);
-            free(linha[i]);
-            free(coluna[i]);
-            free(bloco[i]);
-        }
         free(m);
-        free(linha);
-        free(coluna);
-        free(bloco);
     }
-
     return 0;
 }
