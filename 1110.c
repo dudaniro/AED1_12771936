@@ -8,7 +8,7 @@ Objetivo    : Simular o descarte de cartas de um baralho e mostrar as
               cartas descartadas e a que restou.
 Dificuldade : Implementar a fila com lista encadeada e acertar a
               formatação da saída (caso n = 1).
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
