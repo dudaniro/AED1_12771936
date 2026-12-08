@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1548 - Fila do Recreio
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Ordena as notas em ordem decrescente e conta quantos alunos
- *            permanecem na mesma posição da fila original.
- *
- * Estrutura de dados: vetor + ordenação (qsort)
- * Complexidade: O(m log m) tempo, O(m) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1548
+Data        : 08/12/2026
+Objetivo    : Contar quantos alunos ficam na mesma posição após reordenar
+              a fila por nota (decrescente).
+Dificuldade : Comparar a fila original com a ordenada e usar a função de
+              comparação do qsort.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
