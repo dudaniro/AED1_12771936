@@ -1,26 +1,29 @@
+/*
+ * Beecrowd 1080 - Maior e Posição
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Lê 100 inteiros e imprime o maior valor e a sua posição (1 a 100).
+ *
+ * Estrutura de dados: variáveis simples (leitura sequencial)
+ * Complexidade: O(n) tempo, O(1) memória
+ */
 #include <stdio.h>
 
-void maiorRecursivo(int pos, int maior, int pos_maior) {
-    
-    if (pos > 100) {                                //caso base: já leu os 100 numeros, só imprime o resultado.
-        printf("%d\n", maior);
-        printf("%d\n", pos_maior);
-        return;
-    }
-    
-    int atual;
-    scanf("%d", &atual);
-    
-    if (atual > maior) {                            //se o nº atual for maior, atualiza o maior e a posição.
-        maiorRecursivo(pos + 1, atual, pos);
-    }else {
-        maiorRecursivo(pos + 1, maior, pos_maior);
-    }
-}
+int main() {
+    int i, x, maior = 0, pos = 0;
 
-int main() {                                        
-    int primeiro;
-    scanf("%d", &primeiro);
-    maiorRecursivo(2, primeiro, 1);                  //começa na posição 2, usando o 1º nº como o "maior inicial".
+    for (i = 1; i <= 100; i++) {
+        scanf("%d", &x);
+        /* na primeira leitura, ou quando achar um valor maior, atualiza */
+        if (i == 1 || x > maior) {
+            maior = x;
+            pos = i;
+        }
+    }
+    printf("%d\n%d\n", maior, pos);
     return 0;
 }
