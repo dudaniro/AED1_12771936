@@ -8,7 +8,7 @@ Objetivo    : Montar e mostrar a matriz quadrada em que cada elemento é
               uma potência de 2, alinhada à direita.
 Dificuldade : Calcular a largura do maior valor para alinhar a saída e
               alocar a matriz dinamicamente.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
