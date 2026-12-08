@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1191 - Recuperando a Árvore
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Dadas as travessias pré-ordem e in-ordem, reconstrói a árvore
- *            (recursivamente) e imprime a travessia pós-ordem.
- *
- * Estrutura de dados: árvore binária (recursão sobre as travessias)
- * Complexidade: O(n²) tempo no pior caso, O(n) memória (pilha de recursão)
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1191
+Data        : 08/12/2026
+Objetivo    : Reconstruir uma árvore a partir das travessias pré-ordem e
+              in-ordem e mostrar a pós-ordem.
+Dificuldade : Usar a raiz da pré-ordem para dividir a in-ordem em
+              subárvores esquerda e direita (recursão).
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <string.h>
 
