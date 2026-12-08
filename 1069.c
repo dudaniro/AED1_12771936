@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1069 - Diamantes e Areia
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Conta os diamantes formados por pares '<' '>' usando uma pilha;
- *            os pontos (areia) são ignorados.
- *
- * Estrutura de dados: pilha
- * Complexidade: O(L) tempo, O(L) memória (L = tamanho da linha)
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1069
+Data        : 08/12/2026
+Objetivo    : Contar quantos diamantes ('<' seguido de '>') existem em
+              cada linha, ignorando a areia.
+Dificuldade : Usar a pilha para casar '<' e '>' mesmo com símbolos
+              intercalados.
+Uso de IA   : Conferência e explicação profunda do código
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <string.h>
 
