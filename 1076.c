@@ -1,18 +1,15 @@
-/*
- * Beecrowd 1076 - Desenhando Labirintos
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Percorre o grafo por DFS a partir do vértice inicial; cada aresta da
- *            árvore DFS é percorrida 2 vezes (ida e volta).
- *            Resposta = 2 * (vértices alcançados - 1).
- *
- * Estrutura de dados: grafo (matriz de adjacência) + DFS
- * Complexidade: O(V²) tempo, O(V²) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1076
+Data        : 08/12/2026
+Objetivo    : Calcular o número de passos do lápis para desenhar o
+              labirinto percorrendo o grafo a partir do vértice inicial.
+Dificuldade : Perceber que a resposta é 2 * (vértices alcançados - 1) e
+              que arestas repetidas devem ser contadas uma vez.
+Uso de IA   : Conferência e explicação profunda do código
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
