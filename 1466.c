@@ -1,89 +1,77 @@
+/*
+ * Beecrowd 1466 - Percurso em Nível em Árvore
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Monta uma árvore binária de busca e imprime seus nós por nível
+ *            (busca em largura usando uma fila).
+ *
+ * Estrutura de dados: árvore binária de busca + fila
+ * Complexidade: O(n log n) tempo médio (O(n²) no pior caso), O(n) memória
+ */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef struct No {
     int valor;
-    struct No *esq;
-    struct No *dir;
+    struct No *esq, *dir;
 } No;
 
-No* criarNo(int valor) {
-    No* novo = (No*)malloc(sizeof(No));
-    novo->valor = valor;
-    novo->esq = NULL;
-    novo->dir = NULL;
-    return novo;
+No *insere(No *r, int v) {
+    if (r == NULL) {
+        r = (No *) malloc(sizeof(No));
+        r->valor = v;
+        r->esq = r->dir = NULL;
+    } else if (v < r->valor) r->esq = insere(r->esq, v);
+    else if (v > r->valor) r->dir = insere(r->dir, v);
+    return r;
 }
 
-No* inserir(No* raiz, int valor) {
-    if (raiz == NULL) {
-        return criarNo(valor);
-    }
-    if (valor < raiz->valor) {
-        raiz->esq = inserir(raiz->esq, valor);
-    } else if (valor > raiz->valor) {
-        raiz->dir = inserir(raiz->dir, valor);
-    }
-    return raiz;
-}
-
-void percursoPorNivel(No* raiz) {
-    if (raiz == NULL) return;
-
-    // Como N <= 500, um array estático de 505 posições é suficiente para a fila
-    No* fila[505];
-    int inicio = 0;
-    int fim = 0;
-
-    fila[fim++] = raiz;
-    int primeiro = 1;
-
-    while (inicio < fim) {
-        No* atual = fila[inicio++];
-
-        if (!primeiro) {
-            printf(" ");
-        }
-        printf("%d", atual->valor);
-        primeiro = 0;
-
-        if (atual->esq != NULL) {
-            fila[fim++] = atual->esq;
-        }
-        if (atual->dir != NULL) {
-            fila[fim++] = atual->dir;
-        }
-    }
-    printf("\n");
-}
-
-void liberarArvore(No* raiz) {
-    if (raiz == NULL) return;
-    liberarArvore(raiz->esq);
-    liberarArvore(raiz->dir);
-    free(raiz);
-}
+void libera(No *r) { if (r) { libera(r->esq); libera(r->dir); free(r); } }
 
 int main() {
-    int c;
-    if (scanf("%d", &c) != 1) return 0;
+    static char linha[1 << 16];
+    int c, k;
 
-    for (int caso = 1; caso <= c; caso++) {
-        int n, val;
-        scanf("%d", &n);
+    fgets(linha, sizeof(linha), stdin);
+    c = atoi(linha);
 
-        No* raiz = NULL;
-        for (int i = 0; i < n; i++) {
-            scanf("%d", &val);
-            raiz = inserir(raiz, val);
+    for (k = 1; k <= c; k++) {
+        No *raiz = NULL, **fila;
+        char *p;
+        int ini = 0, fim = 0, primeiro = 1, tam;
+
+        if (fgets(linha, sizeof(linha), stdin) == NULL) break;
+        tam = strlen(linha) + 2;
+
+        /* le todos os números da linha */
+        p = linha;
+        while (1) {
+            char *e;
+            long v = strtol(p, &e, 10);
+            if (e == p) break;
+            raiz = insere(raiz, (int) v);
+            p = e;
         }
 
-        printf("Case %d:\n", caso);
-        percursoPorNivel(raiz);
-        printf("\n"); // Linha em branco obrigatória após cada caso
+        fila = (No **) malloc(tam * sizeof(No *));
+        printf("Case %d:\n", k);
+        if (raiz) fila[fim++] = raiz;
+        while (ini < fim) {
+            No *x = fila[ini++];
+            printf(primeiro ? "%d" : " %d", x->valor);
+            primeiro = 0;
+            if (x->esq) fila[fim++] = x->esq;
+            if (x->dir) fila[fim++] = x->dir;
+        }
+        printf("\n\n");
 
-        liberarArvore(raiz);
+        free(fila);
+        libera(raiz);
     }
-
     return 0;
 }
