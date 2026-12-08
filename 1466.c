@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1466 - Percurso em Nível em Árvore
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Monta uma árvore binária de busca e imprime seus nós por nível
- *            (busca em largura usando uma fila).
- *
- * Estrutura de dados: árvore binária de busca + fila
- * Complexidade: O(n log n) tempo médio (O(n²) no pior caso), O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1466
+Data        : 08/12/2026
+Objetivo    : Montar uma árvore binária de busca e mostrar seus nós em
+              percurso por nível.
+Dificuldade : Usar uma fila para a busca em largura e ler os valores de
+              cada linha até a quebra de linha.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
