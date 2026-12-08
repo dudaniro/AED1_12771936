@@ -8,7 +8,7 @@ Objetivo    : Montar uma árvore binária de busca e mostrar seus nós em
               percurso por nível.
 Dificuldade : Usar uma fila para a busca em largura e ler os valores de
               cada linha até a quebra de linha.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
