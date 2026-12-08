@@ -8,7 +8,7 @@ Objetivo    : Calcular o tempo total gasto para entregar as cartas, somando
               as distâncias entre as casas visitadas (busca binária).
 Dificuldade : Usar busca binária para achar a posição de cada casa e somar
               as distâncias com tipo long, para não estourar o valor.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
