@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1068 - Balanço de Parênteses I
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Verifica o balanceamento dos parênteses de cada expressão:
- *            empilha '(' e desempilha ao encontrar ')'.
- *
- * Estrutura de dados: pilha
- * Complexidade: O(L) tempo, O(L) memória (L = tamanho da expressão)
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1068
+Data        : 08/12/2026
+Objetivo    : Verificar se os parênteses de cada expressão estão
+              balanceados.
+Dificuldade : Tratar casos como ')' sem ter aberto e '(' que sobram no
+              final; ler várias linhas até o fim do arquivo.
+Uso de IA   : Conferência e explicação do código
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
