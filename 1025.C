@@ -1,17 +1,16 @@
-/*
- * Beecrowd 1025 - Onde está o Mármore?
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Ordena os mármores e, para cada consulta, usa busca binária
- *            (limite inferior) para achar a primeira ocorrência do valor.
- *
- * Estrutura de dados: vetor dinâmico ordenado + busca binária
- * Complexidade: O(n log n + q log n) tempo, O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1025
+Data        : 08/12/2026
+Objetivo    : Ler N mármores e Q consultas e informar a posição (após
+              ordenar) da primeira ocorrência de cada valor, ou que não
+              foi encontrado.
+Dificuldade : Aplicar busca binária retornando a primeira ocorrência
+              (limite inferior) com valores repetidos.
+Uso de IA   : Conferência e explicação profunda do código
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
