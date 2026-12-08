@@ -1,18 +1,15 @@
-/*
- * Beecrowd 1081 - Busca em Profundidade
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Executa a DFS (pathR) em um dígrafo, visitando vizinhos em ordem
- *            crescente, a partir de cada vértice ainda não visitado. A saída é
- *            indentada em 2 espaços por nível, com linha em branco após cada árvore.
- *
- * Estrutura de dados: grafo (matriz de adjacência) + DFS recursiva
- * Complexidade: O(V²) tempo, O(V²) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1081
+Data        : 08/12/2026
+Objetivo    : Imprimir a busca em profundidade (pathR) de um grafo
+              dirigido, em ordem crescente dos vértices.
+Dificuldade : Acertar a indentação por nível e a linha em branco após cada
+              árvore, além de visitar todos os vértices.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
