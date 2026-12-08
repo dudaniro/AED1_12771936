@@ -8,7 +8,7 @@ Objetivo    : Calcular o menor custo de pedágio entre a cidade inicial e o
               fim da rota de serviço.
 Dificuldade : Aplicar Dijkstra e perceber que as estradas da rota de
               serviço têm custo zero.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
