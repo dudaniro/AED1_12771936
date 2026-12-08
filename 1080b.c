@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1080 - Maior e Posição (alocação dinâmica de vetor)
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Lê 100 inteiros em um vetor alocado com malloc e imprime o maior
- *            valor e a sua posição (1 a 100). Libera a memória ao final.
- *
- * Estrutura de dados: vetor com alocação dinâmica
- * Complexidade: O(n) tempo, O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1080
+Data        : 08/12/2026
+Objetivo    : Ler 100 valores inteiros (em vetor alocado dinamicamente) e
+              mostrar o maior valor e sua posição.
+Dificuldade : Alocar e liberar o vetor com malloc/free e converter o
+              índice 0 para posição começando em 1.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -35,8 +33,5 @@ int main() {
     printf("%d\n%d\n", maior, pos);
 
     free(v);                         /* libera a memória */
-    return 0;
-}
-
     return 0;
 }
