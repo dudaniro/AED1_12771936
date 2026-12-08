@@ -1,17 +1,14 @@
-/*
- * Beecrowd 1077 - Infixa para Posfixa
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Converte expressões infixas em posfixas (shunting-yard) com pilha de
- *            operadores. Precedência: ^ > * e / > + e -; '^' associa à direita.
- *
- * Estrutura de dados: pilha
- * Complexidade: O(L) tempo, O(L) memória (L = tamanho da expressão)
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1077
+Data        : 08/12/2026
+Objetivo    : Converter expressões da notação infixa para a posfixa.
+Dificuldade : Definir a precedência e a associatividade dos operadores e
+              tratar os parênteses na pilha.
+Uso de IA   : Geração e conferência do código
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <string.h>
 
