@@ -8,7 +8,7 @@ Objetivo    : Reconstruir uma árvore a partir das travessias pré-ordem e
               in-ordem e mostrar a pós-ordem.
 Dificuldade : Usar a raiz da pré-ordem para dividir a in-ordem em
               subárvores esquerda e direita (recursão).
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 
