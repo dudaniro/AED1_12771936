@@ -1,16 +1,15 @@
-/*
- * Beecrowd 1080 - Maior e Posição
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Lê 100 inteiros e imprime o maior valor e a sua posição (1 a 100).
- *
- * Estrutura de dados: variáveis simples (leitura sequencial)
- * Complexidade: O(n) tempo, O(1) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1080
+Data        : 08/12/2026
+Objetivo    : Ler 100 valores inteiros e mostrar o maior valor e a posição
+              em que ele apareceu.
+Dificuldade : Lembrar que a posição começa em 1 e inicializar o maior
+              valor corretamente.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 
 int main() {
