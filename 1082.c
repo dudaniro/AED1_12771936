@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1082 - Componentes Conexos
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Encontra os componentes conexos de um grafo não dirigido (vértices
- *            rotulados por letras) com DFS e os imprime em ordem alfabética.
- *
- * Estrutura de dados: grafo (matriz de adjacência) + DFS
- * Complexidade: O(V²) tempo, O(V²) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1082
+Data        : 08/12/2026
+Objetivo    : Encontrar e listar os componentes conexos de um grafo cujos
+              vértices são letras.
+Dificuldade : Mapear letras para índices e imprimir cada componente em
+              ordem alfabética.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
