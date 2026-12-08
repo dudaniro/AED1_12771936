@@ -8,7 +8,7 @@ Objetivo    : Imprimir a busca em profundidade (pathR) de um grafo
               dirigido, em ordem crescente dos vértices.
 Dificuldade : Acertar a indentação por nível e a linha em branco após cada
               árvore, além de visitar todos os vértices.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
