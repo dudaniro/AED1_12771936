@@ -1,32 +1,60 @@
+/*
+ * Beecrowd 1610 - Dudu Faz Serviço
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Detecta ciclo (deadlock) em um grafo dirigido com ordenação
+ *            topológica (algoritmo de Kahn): se nem todos os vértices saírem
+ *            da fila, há ciclo.
+ *
+ * Estrutura de dados: grafo (lista de adjacência) + fila
+ * Complexidade: O(N + M) tempo, O(N + M) memória
+ */
 #include <stdio.h>
+#include <stdlib.h>
 
-#define MAXN 10005
-#define MAXM 20005
+int main() {
+    int t;
 
-int head[MAXN], nxt[MAXM], to[MAXM], indeg[MAXN], fila[MAXN];
+    scanf("%d", &t);
+    while (t--) {
+        int n, m, i, ini = 0, fim = 0, proc;
+        int *cabeca, *prox, *dest, *grau, *fila;
 
-int main(void) {
-    int T;
-    scanf("%d", &T);
-    while (T--) {
-        int n, m;
         scanf("%d %d", &n, &m);
-        for (int i = 1; i <= n; i++) { head[i] = -1; indeg[i] = 0; }
-        for (int i = 0; i < m; i++) {
+        cabeca = (int *) malloc((n + 1) * sizeof(int));
+        grau = (int *) calloc(n + 1, sizeof(int));
+        fila = (int *) malloc((n + 1) * sizeof(int));
+        prox = (int *) malloc(m * sizeof(int));
+        dest = (int *) malloc(m * sizeof(int));
+        for (i = 1; i <= n; i++) cabeca[i] = -1;
+
+        for (i = 0; i < m; i++) {                 /* lista de adjacência */
             int a, b;
             scanf("%d %d", &a, &b);
-            to[i] = b; nxt[i] = head[a]; head[a] = i;
-            indeg[b]++;
+            dest[i] = b;
+            prox[i] = cabeca[a];
+            cabeca[a] = i;
+            grau[b]++;
         }
-        int ini = 0, fim = 0, proc = 0;
-        for (int i = 1; i <= n; i++) if (indeg[i] == 0) fila[fim++] = i;
+
+        for (i = 1; i <= n; i++)
+            if (grau[i] == 0) fila[fim++] = i;
+
+        proc = 0;
         while (ini < fim) {
-            int u = fila[ini++];
+            int u = fila[ini++], e;
             proc++;
-            for (int e = head[u]; e != -1; e = nxt[e])
-                if (--indeg[to[e]] == 0) fila[fim++] = to[e];
+            for (e = cabeca[u]; e != -1; e = prox[e])
+                if (--grau[dest[e]] == 0) fila[fim++] = dest[e];
         }
-        puts(proc < n ? "SIM" : "NAO");
+
+        printf("%d\n", proc < n ? 1 : 0);        /* 1 = existe ciclo */
+
+        free(cabeca); free(grau); free(fila); free(prox); free(dest);
     }
     return 0;
 }
