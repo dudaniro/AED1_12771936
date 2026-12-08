@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1200 - Árvore Binária de Busca (percursos)
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Trata os comandos I (insere), P (pesquisa), INFIXA, PREFIXA e
- *            POSFIXA sobre uma árvore binária de busca.
- *
- * Estrutura de dados: árvore binária de busca
- * Complexidade: O(h) por operação (O(n) no pior caso), O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1200
+Data        : 08/12/2026
+Objetivo    : Executar comandos de inserção, pesquisa e percursos em uma
+              árvore binária de busca.
+Dificuldade : Tratar os comandos lidos até o fim da entrada e comparar
+              corretamente os valores.
+Uso de IA   : Geração e conferência do código
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -84,4 +82,3 @@ int main() {
     }
     return 0;
 }
-
