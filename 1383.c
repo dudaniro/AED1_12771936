@@ -6,7 +6,7 @@ Problema    : https://judge.beecrowd.com/pt/problems/view/1383
 Data        : 08/12/2026
 Objetivo    : Verificar se cada matriz 9x9 é uma solução válida de Sudoku.
 Dificuldade : Verificar linhas, colunas e blocos 3x3 ao mesmo tempo.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 
