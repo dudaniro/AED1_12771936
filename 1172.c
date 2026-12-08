@@ -1,17 +1,14 @@
-/*
- * Beecrowd 1172 - Substituição em Vetor I
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Lê 10 valores e substitui zeros e negativos por 1. Usa apenas
- *            ponteiros (aritmética de ponteiros), sem a notação v[i].
- *
- * Estrutura de dados: ponteiros e alocação dinâmica
- * Complexidade: O(n) tempo, O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1172
+Data        : 08/12/2026
+Objetivo    : Ler 10 valores, substituir os não positivos por 1 e mostrar
+              o vetor.
+Dificuldade : Usar apenas ponteiros, sem a notação de índice.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
