@@ -8,7 +8,7 @@ Objetivo    : Contar quantos alunos ficam na mesma posição após reordenar
               a fila por nota (decrescente).
 Dificuldade : Comparar a fila original com a ordenada e usar a função de
               comparação do qsort.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
