@@ -8,7 +8,7 @@ Objetivo    : Inserir chaves em uma tabela hash com encadeamento e mostrar
               o conteúdo de cada posição.
 Dificuldade : Respeitar a ordem de inserção nas colisões e o formato da
               saída.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código 
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
