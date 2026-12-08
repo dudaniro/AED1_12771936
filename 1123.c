@@ -1,18 +1,15 @@
-/*
- * Beecrowd 1123 - Rota de Colisão
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Calcula o menor custo de pedágio da cidade K até a cidade C-1 com
- *            Dijkstra. Estradas entre cidades consecutivas da rota de serviço
- *            (0 a C-1) têm custo zero.
- *
- * Estrutura de dados: grafo (matriz de custos) + algoritmo de Dijkstra
- * Complexidade: O(N²) tempo, O(N²) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1123
+Data        : 08/12/2026
+Objetivo    : Calcular o menor custo de pedágio entre a cidade inicial e o
+              fim da rota de serviço.
+Dificuldade : Aplicar Dijkstra e perceber que as estradas da rota de
+              serviço têm custo zero.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
