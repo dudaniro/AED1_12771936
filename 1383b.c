@@ -8,7 +8,7 @@ Objetivo    : Verificar se cada matriz 9x9 (alocada dinamicamente) é uma
               solução válida de Sudoku.
 Dificuldade : Alocar e liberar a matriz dinâmica a cada instância e
               verificar linhas, colunas e blocos.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
