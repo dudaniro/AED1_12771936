@@ -8,7 +8,7 @@ Objetivo    : Executar comandos de inserção, remoção, pesquisa e percursos
               em uma árvore binária de busca.
 Dificuldade : Implementar a remoção de nó com dois filhos sem quebrar a
               árvore.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
