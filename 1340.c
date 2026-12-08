@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1340 - Eu Posso Adivinhar a Estrutura de Dados!
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Simula uma pilha, uma fila e uma fila de prioridade (máximo) ao
- *            mesmo tempo e descarta as que não combinam com as remoções lidas.
- *
- * Estrutura de dados: pilha, fila e fila de prioridade (vetores)
- * Complexidade: O(n²) tempo, O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1340
+Data        : 08/12/2026
+Objetivo    : Descobrir se as operações descrevem uma pilha, uma fila, uma
+              fila de prioridade, nenhuma ou mais de uma delas.
+Dificuldade : Simular as três estruturas ao mesmo tempo e classificar
+              corretamente os casos 'impossible' e 'not sure'.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 
 int main() {
