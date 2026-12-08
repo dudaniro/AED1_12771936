@@ -8,7 +8,7 @@ Objetivo    : Executar comandos de inserção, pesquisa e percursos em uma
               árvore binária de busca.
 Dificuldade : Tratar os comandos lidos até o fim da entrada e comparar
               corretamente os valores.
-Uso de IA   : Geração e conferência do código
+Uso de IA   : 
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
