@@ -8,7 +8,7 @@ Objetivo    : Descobrir se as operações descrevem uma pilha, uma fila, uma
               fila de prioridade, nenhuma ou mais de uma delas.
 Dificuldade : Simular as três estruturas ao mesmo tempo e classificar
               corretamente os casos 'impossible' e 'not sure'.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 
