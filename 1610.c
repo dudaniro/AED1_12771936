@@ -1,18 +1,15 @@
-/*
- * Beecrowd 1610 - Dudu Faz Serviço
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Detecta ciclo (deadlock) em um grafo dirigido com ordenação
- *            topológica (algoritmo de Kahn): se nem todos os vértices saírem
- *            da fila, há ciclo.
- *
- * Estrutura de dados: grafo (lista de adjacência) + fila
- * Complexidade: O(N + M) tempo, O(N + M) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1610
+Data        : 08/12/2026
+Objetivo    : Verificar se há deadlock (ciclo) em um grafo dirigido de
+              dependências.
+Dificuldade : Detectar ciclo em grafo dirigido (ordenação topológica) com
+              muitos vértices e arestas.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
