@@ -8,7 +8,7 @@ Objetivo    : Ler 100 valores inteiros e mostrar o maior valor e a posição
               em que ele apareceu.
 Dificuldade : Lembrar que a posição começa em 1 e inicializar o maior
               valor corretamente.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 
