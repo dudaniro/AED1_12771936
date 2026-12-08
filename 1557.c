@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1557 - Matriz Quadrada III
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Gera a matriz NxN com M[i][j] = 2^(i+j), alinhada à direita pela
- *            largura do maior valor. A matriz é alocada dinamicamente.
- *
- * Estrutura de dados: matriz com alocação dinâmica
- * Complexidade: O(N²) tempo, O(N²) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1557
+Data        : 08/12/2026
+Objetivo    : Montar e mostrar a matriz quadrada em que cada elemento é
+              uma potência de 2, alinhada à direita.
+Dificuldade : Calcular a largura do maior valor para alinhar a saída e
+              alocar a matriz dinamicamente.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
