@@ -1,31 +1,42 @@
-#include <stdio.h>                                 // biblioteca que permite usar scanf() e printf()
-#include <stdlib.h>                                // biblioteca que permite usar malloc() e free()
+/*
+ * Beecrowd 1080 - Maior e Posição (alocação dinâmica de vetor)
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Lê 100 inteiros em um vetor alocado com malloc e imprime o maior
+ *            valor e a sua posição (1 a 100). Libera a memória ao final.
+ *
+ * Estrutura de dados: vetor com alocação dinâmica
+ * Complexidade: O(n) tempo, O(n) memória
+ */
+#include <stdio.h>
+#include <stdlib.h>
 
-int main(void) {
+int main() {
+    int n = 100, i, maior, pos;
+    int *v = (int *) malloc(n * sizeof(int));   /* vetor alocado dinamicamente */
 
-    int n = 100;                                   // cria uma variável n com o valor 100 (representa a quantidade de números armazenados).
+    if (v == NULL) return 1;
 
-    int *v = malloc(n * sizeof(int));              // malloc() reserva um espaço na memória para guardar 100 números inteiros.
-                                                   // sizeof(int) diz quantos bytes um número inteiro ocupa.
-                                                   // v é um ponteiro que vai guardar o endereço desse espaço na memória.
+    for (i = 0; i < n; i++)
+        scanf("%d", &v[i]);
 
-    for (int i = 0; i < n; i++) {                  // percorre as 100 posições do vetor com i de 0 a 99.
-        scanf("%d", &v[i]);                        // lê um número digitado pelo usuário e indica o endereço onde o número deve ser armazenado.
-    }   
-
-    int maior = v[0];                              // considera que o primeiro número do vetor é o maior número encontrado.
-    int pos = 1;                                   // posições contadas de 1 a 100.
-
-    for (int i = 1; i < n; i++) {                  // começa em i = 1 porque v[0] já foi considerado.
-         if (v[i] > maior) {                       // verifica se o número atual é maior que o maior número encontrado até o momento.
-            maior = v[i];                          // se for maior, atualiza a variável "maior".
-            pos = i + 1;                           // guarda a posição do novo maior número, como o vetor começa em 0, precisamos somar 1 para sair de 1 a 100 e não 0 a 99.
+    maior = v[0];
+    pos = 1;
+    for (i = 1; i < n; i++) {
+        if (v[i] > maior) {
+            maior = v[i];
+            pos = i + 1;            /* posição começa em 1 */
         }
     }
-
     printf("%d\n%d\n", maior, pos);
 
-    free(v);                                       // libera da memória o espaço que foi reservado pelo malloc().
+    free(v);                         /* libera a memória */
+    return 0;
+}
 
     return 0;
 }
