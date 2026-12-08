@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1062 - Trilhos
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Simula a estação de trilhos com uma pilha para verificar se a
- *            permutação de saída dos vagões é possível.
- *
- * Estrutura de dados: pilha
- * Complexidade: O(n) tempo por permutação, O(n) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1062
+Data        : 08/12/2026
+Objetivo    : Verificar se uma permutação de vagões pode ser obtida ao
+              passar pela estação (pilha).
+Dificuldade : Simular a pilha da estação corretamente e tratar o formato
+              de entrada em blocos.
+Uso de IA   : Conferência e explicação profunda do código
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 
 int main() {
