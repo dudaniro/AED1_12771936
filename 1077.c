@@ -7,7 +7,7 @@ Data        : 08/12/2026
 Objetivo    : Converter expressões da notação infixa para a posfixa.
 Dificuldade : Definir a precedência e a associatividade dos operadores e
               tratar os parênteses na pilha.
-Uso de IA   : Geração e conferência do código
+Uso de IA   : 
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <string.h>
