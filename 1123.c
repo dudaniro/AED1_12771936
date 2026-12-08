@@ -1,83 +1,60 @@
+/*
+ * Beecrowd 1123 - Rota de Colisão
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Calcula o menor custo de pedágio da cidade K até a cidade C-1 com
+ *            Dijkstra. Estradas entre cidades consecutivas da rota de serviço
+ *            (0 a C-1) têm custo zero.
+ *
+ * Estrutura de dados: grafo (matriz de custos) + algoritmo de Dijkstra
+ * Complexidade: O(N²) tempo, O(N²) memória
+ */
 #include <stdio.h>
 #include <stdlib.h>
-#include <limits.h>
 
-#define INF INT_MAX
-#define MAXN 1010
-#define MAXQ (MAXN * MAXN) /* a fila pode receber o mesmo vértice várias vezes */
+#define INF 1000000000
 
-int n, m, c, k;
-int grafo[MAXN][MAXN];
-int custo[MAXN];
+int main() {
+    int n, m, c, k;
 
-/* fila circular */
-static int fila[MAXQ];
-static int ini = 0, fim = 0, tam = 0;
+    while (scanf("%d %d %d %d", &n, &m, &c, &k) == 4 && (n || m || c || k)) {
+        int i, j;
+        int *g = (int *) malloc(n * n * sizeof(int));   /* matriz de custos */
+        int *dist = (int *) malloc(n * sizeof(int));
+        char *fechado = (char *) calloc(n, sizeof(char));
 
-static void push(int x) {
-    fila[fim] = x;
-    fim = (fim + 1) % MAXQ;
-    tam++;
-}
+        for (i = 0; i < n * n; i++) g[i] = INF;
 
-static int pop(void) {
-    int x = fila[ini];
-    ini = (ini + 1) % MAXQ;
-    tam--;
-    return x;
-}
-
-/* função de infinitar o grafo e o vetor custo */
-void infinito(void) {
-    for (int i = 0; i <= n; i++) {
-        custo[i] = INF;
-        for (int j = 0; j <= n; j++)
-            grafo[i][j] = INF;
-    }
-}
-
-/* algoritmo de Dijkstra (na prática, uma busca tipo Bellman-Ford com fila) */
-int dijkstra(int ori, int dest) {
-    custo[ori] = 0;
-    push(ori);
-    while (tam > 0) {
-        int i = pop();
-        for (int j = 0; j < n; j++) {
-            if (grafo[i][j] != INF && custo[j] > custo[i] + grafo[i][j]) {
-                custo[j] = custo[i] + grafo[i][j];
-                push(j);
-            }
-        }
-    }
-    return custo[dest];
-}
-
-int main(void) {
-    while (scanf("%d %d %d %d", &n, &m, &c, &k), (n || m || c || k)) {
-
-        /* esvazia a fila entre os casos de teste */
-        ini = fim = tam = 0;
-
-        infinito();
-
-        for (int i = 1; i <= m; i++) {
+        for (i = 0; i < m; i++) {
             int u, v, p;
             scanf("%d %d %d", &u, &v, &p);
-
-            if (u >= c && v >= c) {
-                grafo[u][v] = p;
-                grafo[v][u] = p;
-            }
-            if (u >= c && v < c) grafo[u][v] = p;
-            if (u < c && v >= c) grafo[v][u] = p;
-
-            if (u < c && v < c && abs(u - v) == 1) {
-                grafo[u][v] = p;
-                grafo[v][u] = p;
-            }
+            /* estrada da rota de serviço: custo zero */
+            if (u < c && v < c && abs(u - v) == 1) p = 0;
+            g[u * n + v] = p;
+            g[v * n + u] = p;
         }
 
-        printf("%d\n", dijkstra(k, c - 1));
+        for (i = 0; i < n; i++) dist[i] = INF;
+        dist[k] = 0;
+
+        for (i = 0; i < n; i++) {
+            int u = -1;
+            for (j = 0; j < n; j++)                     /* vértice aberto de menor distância */
+                if (!fechado[j] && dist[j] < INF && (u == -1 || dist[j] < dist[u]))
+                    u = j;
+            if (u == -1) break;
+            fechado[u] = 1;
+            for (j = 0; j < n; j++)
+                if (g[u * n + j] < INF && dist[u] + g[u * n + j] < dist[j])
+                    dist[j] = dist[u] + g[u * n + j];
+        }
+        printf("%d\n", dist[c - 1]);
+
+        free(g); free(dist); free(fechado);
     }
     return 0;
 }
