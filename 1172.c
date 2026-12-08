@@ -7,7 +7,7 @@ Data        : 08/12/2026
 Objetivo    : Ler 10 valores, substituir os não positivos por 1 e mostrar
               o vetor.
 Dificuldade : Usar apenas ponteiros, sem a notação de índice.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
