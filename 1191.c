@@ -1,24 +1,35 @@
+/*
+ * Beecrowd 1191 - Recuperando a Árvore
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Dadas as travessias pré-ordem e in-ordem, reconstrói a árvore
+ *            (recursivamente) e imprime a travessia pós-ordem.
+ *
+ * Estrutura de dados: árvore binária (recursão sobre as travessias)
+ * Complexidade: O(n²) tempo no pior caso, O(n) memória (pilha de recursão)
+ */
 #include <stdio.h>
 #include <string.h>
 
-void posfixa(const char *pre, const char *in, int n) {
+void posfixa(char *pre, char *in, int n) {
+    int i = 0;
     if (n <= 0) return;
-
-    char raiz = pre[0];
-    int k = 0;
-    while (k < n && in[k] != raiz) k++;
-
-    posfixa(pre + 1, in, k);                    // subárvore esquerda
-    posfixa(pre + 1 + k, in + k + 1, n - k - 1); // subárvore direita
-    putchar(raiz);
+    while (in[i] != pre[0]) i++;
+    posfixa(pre + 1, in, i);
+    posfixa(pre + 1 + i, in + i + 1, n - i - 1);
+    putchar(pre[0]);
 }
 
-int main(void) {
-    char pre[64], in[64];
+int main() {
+    char pre[100], in[100];
 
-    while (scanf("%63s %63s", pre, in) == 2) {
-        posfixa(pre, in, (int)strlen(pre));
-        putchar('\n');
+    while (scanf("%s %s", pre, in) == 2) {
+        posfixa(pre, in, strlen(pre));
+        printf("\n");
     }
     return 0;
 }
