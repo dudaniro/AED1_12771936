@@ -8,7 +8,7 @@ Objetivo    : Encontrar e listar os componentes conexos de um grafo cujos
               vértices são letras.
 Dificuldade : Mapear letras para índices e imprimir cada componente em
               ordem alfabética.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
