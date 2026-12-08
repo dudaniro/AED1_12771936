@@ -8,7 +8,7 @@ Objetivo    : Ler 100 valores inteiros (em vetor alocado dinamicamente) e
               mostrar o maior valor e sua posição.
 Dificuldade : Alocar e liberar o vetor com malloc/free e converter o
               índice 0 para posição começando em 1.
-Uso de IA   : 
+Uso de IA   : Conferência e explicação profunda do código
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
