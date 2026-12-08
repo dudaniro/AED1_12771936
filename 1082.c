@@ -1,39 +1,61 @@
+/*
+ * Beecrowd 1082 - Componentes Conexos
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Encontra os componentes conexos de um grafo não dirigido (vértices
+ *            rotulados por letras) com DFS e os imprime em ordem alfabética.
+ *
+ * Estrutura de dados: grafo (matriz de adjacência) + DFS
+ * Complexidade: O(V²) tempo, O(V²) memória
+ */
 #include <stdio.h>
-#include <string.h>
+#include <stdlib.h>
 
-static int adj[26][26], vis[26], comp[26], V;
+int v, *comp;
+char *adj;
 
-void dfs(int u) {
-    vis[u] = 1; comp[u] = 1;
-    for (int v = 0; v < V; v++)
-        if (adj[u][v] && !vis[v]) dfs(v);
+void dfs(int u, int id) {
+    int w;
+    comp[u] = id;
+    for (w = 0; w < v; w++)
+        if (adj[u * v + w] && comp[w] == 0)
+            dfs(w, id);
 }
 
-int main(void) {
-    int N;
-    scanf("%d", &N);
-    for (int c = 1; c <= N; c++) {
-        int E;
-        scanf("%d %d", &V, &E);
-        memset(adj, 0, sizeof adj);
-        memset(vis, 0, sizeof vis);
-        while (E--) {
-            char a, b;
+int main() {
+    int t, caso, e, i, j, n;
+    char a, b;
+
+    scanf("%d", &t);
+    for (caso = 1; caso <= t; caso++) {
+        scanf("%d %d", &v, &e);
+        adj = (char *) calloc(v * v, sizeof(char));
+        comp = (int *) calloc(v, sizeof(int));
+
+        for (i = 0; i < e; i++) {
             scanf(" %c %c", &a, &b);
-            adj[a - 'a'][b - 'a'] = adj[b - 'a'][a - 'a'] = 1;
+            adj[(a - 'a') * v + (b - 'a')] = 1;
+            adj[(b - 'a') * v + (a - 'a')] = 1;
         }
-        printf("Case #%d:\n", c);
-        int total = 0;
-        for (int i = 0; i < V; i++) {
-            if (vis[i]) continue;
-            memset(comp, 0, sizeof comp);
-            dfs(i);
-            for (int j = 0; j < V; j++)
-                if (comp[j]) printf("%c,", 'a' + j);
-            putchar('\n');
-            total++;
+
+        n = 0;
+        printf("Case #%d:\n", caso);
+        for (i = 0; i < v; i++) {
+            if (comp[i] == 0) {
+                dfs(i, ++n);
+                for (j = 0; j < v; j++)          /* imprime em ordem alfabética */
+                    if (comp[j] == n) printf("%c,", 'a' + j);
+                printf("\n");
+            }
         }
-        printf("%d connected components\n\n", total);
+        printf("%d connected components\n\n", n);
+
+        free(adj);
+        free(comp);
     }
     return 0;
 }
