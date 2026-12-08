@@ -1,18 +1,15 @@
-/*
- * Beecrowd 1383 - Sudoku (alocação dinâmica de matriz)
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Verifica se cada linha, coluna e bloco 3x3 da matriz contém os
- *            dígitos de 1 a 9, usando máscara de bits. A matriz é alocada
- *            dinamicamente (vetor de ponteiros) e liberada ao final.
- *
- * Estrutura de dados: matriz com alocação dinâmica
- * Complexidade: O(1) tempo e memória por instância (matriz de tamanho fixo)
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1383
+Data        : 08/12/2026
+Objetivo    : Verificar se cada matriz 9x9 (alocada dinamicamente) é uma
+              solução válida de Sudoku.
+Dificuldade : Alocar e liberar a matriz dinâmica a cada instância e
+              verificar linhas, colunas e blocos.
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
