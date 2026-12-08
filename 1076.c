@@ -1,30 +1,55 @@
+/*
+ * Beecrowd 1076 - Desenhando Labirintos
+ *
+ * Autor: Maria Eduarda Nogueira da Silva
+ * Docente: Arlindo F. da Conceição
+ * Instituição: UNIFESP
+ * Linguagem: C99
+ *
+ * Descrição: Percorre o grafo por DFS a partir do vértice inicial; cada aresta da
+ *            árvore DFS é percorrida 2 vezes (ida e volta).
+ *            Resposta = 2 * (vértices alcançados - 1).
+ *
+ * Estrutura de dados: grafo (matriz de adjacência) + DFS
+ * Complexidade: O(V²) tempo, O(V²) memória
+ */
 #include <stdio.h>
-#include <string.h>
+#include <stdlib.h>
 
-static char adj[1001][1001];
-static char vis[1001];
-static int V, cnt;
+int v, visitados;
+char *adj, *vis;
 
 void dfs(int u) {
-    vis[u] = 1; cnt++;
-    for (int v = 0; v < V; v++)
-        if (adj[u][v] && !vis[v]) dfs(v);
+    int w;
+    vis[u] = 1;
+    visitados++;
+    for (w = 0; w < v; w++)
+        if (adj[u * v + w] && !vis[w])
+            dfs(w);
 }
 
-int main(void) {
-    int T, N, A;
-    scanf("%d", &T);
-    while (T--) {
-        scanf("%d %d %d", &N, &V, &A);
-        for (int i = 0; i < V; i++) { memset(adj[i], 0, V); vis[i] = 0; }
-        while (A--) {
+int main() {
+    int t, ini, e, i;
+
+    scanf("%d", &t);
+    while (t--) {
+        scanf("%d", &ini);
+        scanf("%d %d", &v, &e);
+        adj = (char *) calloc(v * v, sizeof(char));   /* matriz também elimina arestas repetidas */
+        vis = (char *) calloc(v, sizeof(char));
+
+        for (i = 0; i < e; i++) {
             int a, b;
             scanf("%d %d", &a, &b);
-            adj[a][b] = adj[b][a] = 1;
+            adj[a * v + b] = 1;
+            adj[b * v + a] = 1;
         }
-        cnt = 0;
-        dfs(N);
-        printf("%d\n", 2 * (cnt - 1));
+        visitados = 0;
+        dfs(ini);
+        printf("%d\n", 2 * (visitados - 1));
+
+        free(adj);
+        free(vis);
     }
     return 0;
 }
