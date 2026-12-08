@@ -1,17 +1,15 @@
-/*
- * Beecrowd 1162 - Troca de Vagões
- *
- * Autor: Maria Eduarda Nogueira da Silva
- * Docente: Arlindo F. da Conceição
- * Instituição: UNIFESP
- * Linguagem: C99
- *
- * Descrição: Calcula o menor número de trocas de vagões adjacentes para ordenar
- *            o trem, contando as trocas de um bubble sort (número de inversões).
- *
- * Estrutura de dados: vetor + bubble sort
- * Complexidade: O(L²) tempo, O(L) memória
- */
+/* --------------------------------------------------------------------------
+Disciplina  : Algoritmo e Estrutura de Dados 2026S1
+Nome        : Maria Eduarda Nogueira da Silva
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1162
+Data        : 08/12/2026
+Objetivo    : Calcular o número mínimo de trocas de vagões adjacentes para
+              ordenar o trem.
+Dificuldade : Perceber que o resultado é o número de trocas de um bubble
+              sort (inversões).
+Uso de IA   : 
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 
 int main() {
